@@ -51,7 +51,7 @@
       </div>
       <div class="field">
         <label class="label" for="avoidInput">忌口和过敏</label>
-        <input id="avoidInput" type="text" placeholder="如：不吃香菜、海鲜过敏" autocomplete="off">
+        <input id="avoidInput" type="text" autocomplete="off">
       </div>
       <p class="hint" id="pantryHint"></p>
       <div class="actions">
@@ -62,9 +62,8 @@
 
     <div class="card">
       <h2>想吃某道菜？</h2>
-      <div class="chips" id="quickDishChips"></div>
       <div class="inline-form">
-        <input id="dishNameInput" type="text" placeholder="填菜名，如：炒方便面" autocomplete="off">
+        <input id="dishNameInput" type="text" autocomplete="off">
         <button type="button" class="primary" id="dishByNameBtn">出做法</button>
       </div>
     </div>
@@ -76,7 +75,7 @@
       <p class="hint">填了 DeepSeek API Key 并打开开关，推荐会发给 DeepSeek 生成；Key 只存在这台手机本机，不进仓库、不随备份导出。不填也能用：下面会用本地规则按你的清单拼推荐和做法，并如实标注「本地规则生成」。</p>
       <div class="field">
         <label class="label" for="dsKeyInput">DeepSeek API Key（只存本机）</label>
-        <input id="dsKeyInput" type="password" autocomplete="off" placeholder="未填写，在此粘贴 Key">
+        <input id="dsKeyInput" type="password" autocomplete="off">
       </div>
       <div class="field row">
         <label class="switch-label" for="dsEnabled">用 AI 生成推荐</label>
@@ -94,11 +93,10 @@
   <section class="page" id="page-ingredients" hidden>
     <div class="card">
       <h2>我的食材</h2>
-      <p class="hint">记下家里现有的食材，推荐只用清单里的东西。快过期的标一下，会优先用掉。</p>
       <div class="chips" id="commonIngredientChips"></div>
       <form id="ingredientForm" class="inline-form wrap">
-        <input id="ingName" type="text" placeholder="食材名，如：鸡蛋" autocomplete="off" required>
-        <input id="ingQty" type="text" placeholder="数量，如：3个" autocomplete="off">
+        <input id="ingName" type="text" autocomplete="off" required>
+        <input id="ingQty" type="text" autocomplete="off">
         <label class="check-label"><input id="ingExpiring" type="checkbox"> 快过期</label>
         <button type="submit" class="primary">添加</button>
       </form>
@@ -113,14 +111,13 @@
   <section class="page" id="page-seasonings" hidden>
     <div class="card">
       <h2>我的调料</h2>
-      <p class="hint">勾上家里有的调料，推荐只用勾了的（水除外）。</p>
       <div class="actions">
         <button type="button" class="secondary" id="seasoningAllBtn">全选</button>
         <button type="button" class="secondary" id="seasoningNoneBtn">全取消</button>
       </div>
       <div class="seasoning-grid" id="seasoningGrid"></div>
       <form id="seasoningForm" class="inline-form">
-        <input id="seasoningName" type="text" placeholder="自己添加，如：辣椒酱" autocomplete="off" required>
+        <input id="seasoningName" type="text" autocomplete="off" required>
         <button type="submit" class="primary">添加</button>
       </form>
     </div>

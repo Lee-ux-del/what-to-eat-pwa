@@ -1,15 +1,14 @@
 'use strict';
-/* 今天吃什么 PWA v1
+/* 今天吃什么 PWA v2
    数据只存本机 localStorage；DeepSeek Key 单独存本机，绝不进仓库。
    没填 Key / 没开 AI 时，用本地规则按清单拼推荐，并标注「本地规则生成」。 */
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v2';
 const STORE_KEY = 'what-to-eat-v1';
 const DS_KEY_STORAGE = 'what-to-eat-deepseek-key';
 const DS_API_URL = 'https://api.deepseek.com/chat/completions';
 
 const DEFAULT_SEASONINGS = ['食用油','盐','糖','生抽','老抽','蚝油','醋','料酒','淀粉','豆瓣酱','干辣椒','花椒','葱','姜','蒜','辣椒粉','胡椒粉','鸡精','香油','番茄酱','芝麻','孜然粉'];
 const COMMON_INGREDIENTS = ['鸡蛋','番茄','土豆','洋葱','青椒','黄瓜','胡萝卜','白菜','豆腐','猪肉','鸡胸肉','火腿肠','面条','方便面','米饭','大米','豆角','茄子','西兰花','菠菜','香菇','木耳','粉丝','馒头','面粉','牛奶'];
-const QUICK_DISHES = ['炒方便面','番茄炒蛋','拌面','蛋炒饭','酸辣土豆丝','紫菜蛋花汤'];
 const TIMES = ['15分钟内','30分钟内','1小时内','不限'];
 const TASTES = ['清淡','下饭','辣'];
 const TYPES = ['随便','拌面','汤面','炒面','炒菜','汤','凉菜'];
@@ -682,15 +681,6 @@ async function recommend(another) {
 $('recommendBtn').addEventListener('click', () => recommend(false));
 $('anotherBtn').addEventListener('click', () => recommend(true));
 
-function renderQuickDishes() {
-  const el = $('quickDishChips'); el.innerHTML = '';
-  QUICK_DISHES.forEach(name => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = name;
-    b.addEventListener('click', () => { $('dishNameInput').value = name; dishByName(); });
-    el.appendChild(b);
-  });
-}
 async function dishByName() {
   const q = $('dishNameInput').value.trim();
   if (!q) { toast('先填菜名'); return; }
@@ -773,7 +763,6 @@ $('deductConfirmBtn').addEventListener('click', () => {
 function renderDsSettings() {
   $('dsEnabled').checked = state.dsEnabled;
   $('dsKeyInput').value = '';
-  $('dsKeyInput').placeholder = dsKey() ? '已保存 Key（只存本机），重新粘贴可更换' : '未填写，在此粘贴 Key';
   $('dsStatus').textContent = dsKey()
     ? (state.dsEnabled ? 'AI 已打开，推荐会发给 DeepSeek 生成。' : 'Key 已存本机，打开开关后用 AI 生成。')
     : '还没填 Key，现在用本地规则生成推荐。';
@@ -811,7 +800,6 @@ renderSettings();
 renderCommonIngredients();
 renderIngredients();
 renderSeasonings();
-renderQuickDishes();
 renderFavorites();
 renderDsSettings();
 

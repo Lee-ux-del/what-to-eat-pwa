@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'what-to-eat-shell-v1';
+const CACHE_NAME = 'what-to-eat-shell-v2';
 const FILES = ['./', './index.html', './styles.css', './app.js',
   './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', event =>
