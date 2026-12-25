@@ -1,8 +1,7 @@
 'use strict';
 const CACHE_NAME = 'what-to-eat-shell-v1';
 const FILES = ['./', './index.html', './styles.css', './app.js',
-  './manifest.webmanifest', './icons/icon.svg',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+  './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', event =>
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))));
 self.addEventListener('message', event => {
